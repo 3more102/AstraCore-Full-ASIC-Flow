@@ -1,0 +1,33 @@
+# ASIC release checklist
+
+- [ ] RTL frozen and tagged
+- [ ] Lint clean or waivers reviewed
+- [ ] Regression passing
+- [ ] Formal properties passing
+- [ ] RTL-to-synthesis equivalence passing
+- [ ] DFT DRC clean
+- [ ] Scan chains connected and physically reordered
+- [ ] ATPG stuck-at target met
+- [ ] ATPG transition target met
+- [ ] MBIST complete for all SRAMs
+- [ ] Floorplan/utilization/congestion reviewed
+- [ ] PDN connectivity clean
+- [ ] Placement legal
+- [ ] CTS skew/insertion delay reviewed
+- [ ] Setup clean at all required scenarios
+- [ ] Hold clean at all required scenarios
+- [ ] Max transition/cap/fanout clean
+- [ ] Detailed routing DRC clean
+- [ ] Antenna clean
+- [ ] Extraction complete
+- [ ] Post-route STA clean
+- [ ] Power analysis complete
+- [ ] IR drop within project limit
+- [ ] EM within project limit
+- [ ] Foundry DRC clean/waived
+- [ ] LVS clean
+- [ ] Density/fill checks complete
+- [ ] Final GDS/OASIS stream-out verified
+- [ ] Netlist/SDF/SPEF/SDC/GDS hashes archived
+- [ ] Tool versions + PDK version archived
+- [ ] Final signoff review approved

@@ -1,0 +1,16 @@
+{
+  "note": "Example release gates. Tune for the target technology/product before use.",
+  "required": {
+    "setup_wns_ns": 0.0,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.0,
+    "hold_tns_ns": 0.0,
+    "max_transition_violations": 0,
+    "max_capacitance_violations": 0,
+    "max_fanout_violations": 0,
+    "unrouted_nets": 0,
+    "drc_errors": 0,
+    "lvs_errors": 0,
+    "antenna_violations": 0
+  }
+}

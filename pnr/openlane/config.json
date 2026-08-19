@@ -1,0 +1,25 @@
+{
+  "DESIGN_NAME": "astra_chip",
+  "VERILOG_FILES": [
+    "dir::../../rtl/astra_core.sv",
+    "dir::../../rtl/uart_tx.sv",
+    "dir::../../rtl/astra_chip.sv"
+  ],
+  "CLOCK_PORT": "clk_i",
+  "CLOCK_PERIOD": 10.0,
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 45,
+  "RUN_HEURISTIC_DIODE_INSERTION": true,
+  "pdk::sky130A": {
+    "MAX_FANOUT_CONSTRAINT": 8
+  },
+  "RUN_EQY": true,
+  "RUN_MCSTA": true,
+  "RUN_SPEF_EXTRACTION": true,
+  "RUN_IRDROP_REPORT": true,
+  "RUN_LVS": true,
+  "RUN_KLAYOUT_DRC": true,
+  "RUN_MAGIC_DRC": true,
+  "PNR_SDC_FILE": "dir::../../constraints/astra_chip.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../../constraints/astra_chip.sdc"
+}

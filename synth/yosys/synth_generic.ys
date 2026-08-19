@@ -1,0 +1,9 @@
+read_verilog -sv rtl/astra_core.sv rtl/uart_tx.sv rtl/astra_chip.sv
+hierarchy -check -top astra_chip
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+abc
+clean -purge
+stat
+write_verilog -noattr build/astra_chip_generic_netlist.v
+write_json build/astra_chip_generic.json

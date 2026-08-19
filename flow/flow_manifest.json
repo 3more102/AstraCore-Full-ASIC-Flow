@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "stages": [
+    {"id":"01","name":"specification_architecture","repo_inputs":["docs/ARCHITECTURE.md","docs/ISA.md"],"runtime_outputs":["approved_spec","approved_isa"]},
+    {"id":"02","name":"rtl_design","repo_inputs":["rtl/astra_chip.sv","rtl/astra_core.sv","rtl/uart_tx.sv"],"runtime_outputs":["synthesizable_rtl","lint_log"]},
+    {"id":"03","name":"rtl_verification","repo_inputs":["docs/VERIFICATION_PLAN.md","tests/run_regression.py","tests/test_isa_encoding.py","tests/random_isa_regression.py","tb/tb_astra_chip.sv","tb/tb_astra_peripherals.sv"],"runtime_outputs":["directed_regression","random_regression","rtl_sim_logs"]},
+    {"id":"04","name":"formal","repo_inputs":["formal/astra_core.sby"],"runtime_outputs":["proof_log","counterexamples_if_any"]},
+    {"id":"05","name":"synthesis","repo_inputs":["synth/yosys/synth_generic.ys","synth/synopsys/dc.tcl","constraints/astra_chip.sdc"],"runtime_outputs":["mapped_netlist","synth_qor","synth_constraints"]},
+    {"id":"06","name":"equivalence","repo_inputs":["formal/equivalence.eqy","formal/formality/run_fm.tcl"],"runtime_outputs":["equivalence_report"]},
+    {"id":"07","name":"dft_scan","repo_inputs":["dft/synopsys/scan_insert.tcl","constraints/modes/scan_shift.sdc","constraints/modes/scan_capture.sdc"],"runtime_outputs":["scan_netlist","dft_drc","scan_protocol"]},
+    {"id":"08","name":"atpg","repo_inputs":["dft/atpg/tmax.tcl","dft/mbist/README.md"],"runtime_outputs":["stuck_at_coverage","transition_coverage","patterns"]},
+    {"id":"09","name":"floorplan_io_macro_plan","repo_inputs":["pnr/openroad/full_flow.tcl","pnr/openlane/config.json","io/README.md","memory/README.md"],"runtime_outputs":["floorplan_db","io_plan","macro_plan"]},
+    {"id":"10","name":"power_distribution","repo_inputs":["power/openroad/pdn_power.tcl","power_intent/astra_chip.upf"],"runtime_outputs":["pdn_db","pdn_connectivity"]},
+    {"id":"11","name":"placement_congestion","repo_inputs":["pnr/openroad/full_flow.tcl","pnr/icc2/run_icc2.tcl"],"runtime_outputs":["placed_db","congestion_report","placement_drc"]},
+    {"id":"12","name":"pre_cts_optimization","repo_inputs":["pnr/openroad/full_flow.tcl"],"runtime_outputs":["pre_cts_db","pre_cts_timing","drv_report"]},
+    {"id":"13","name":"clock_tree_synthesis","repo_inputs":["docs/RESET_CLOCK_METHOD.md","pnr/openroad/full_flow.tcl"],"runtime_outputs":["cts_db","clock_qor"]},
+    {"id":"14","name":"post_cts_setup_hold_repair","repo_inputs":["pnr/openroad/full_flow.tcl"],"runtime_outputs":["post_cts_db","setup_hold_report"]},
+    {"id":"15","name":"routing","repo_inputs":["pnr/openroad/full_flow.tcl"],"runtime_outputs":["routed_db","route_drc","connectivity_report"]},
+    {"id":"16","name":"parasitic_extraction","repo_inputs":["extraction/README.md"],"runtime_outputs":["spef","rc_corner_inventory"]},
+    {"id":"17","name":"mcmm_sta","repo_inputs":["config/corners.example.json","sta/mcmm/scenarios.tcl","sta/primetime/run_scenario.tcl"],"runtime_outputs":["setup_hold_by_scenario","drv_by_scenario"]},
+    {"id":"18","name":"power_analysis","repo_inputs":["power/primetime_px/run_ptpx.tcl"],"runtime_outputs":["dynamic_power","leakage_power","activity_coverage"]},
+    {"id":"19","name":"ir_drop_em","repo_inputs":["power/openroad/pdn_power.tcl"],"runtime_outputs":["ir_drop_report","em_report"]},
+    {"id":"20","name":"physical_signoff","repo_inputs":["signoff/drc/README.md","signoff/lvs/README.md","signoff/antenna/README.md","signoff/density_fill/README.md","signoff/erc/README.md","signoff/waivers/README.md"],"runtime_outputs":["drc","lvs","antenna","density","erc"]},
+    {"id":"21","name":"gate_level_checks","repo_inputs":["verification/gate_level/run_gls.sh","verification/gate_level/README.md"],"runtime_outputs":["gls_log","sdf_log_if_required"]},
+    {"id":"22","name":"eco_closure","repo_inputs":["eco/primetime/generate_eco.tcl","docs/ECO_CLOSURE.md"],"runtime_outputs":["eco_closed_db","eco_equivalence","final_sta"]},
+    {"id":"23","name":"streamout_release","repo_inputs":["docs/SIGNOFF_MATRIX.md","signoff/release_checklist.md"],"runtime_outputs":["gds_or_oasis","final_netlist","final_reports"]},
+    {"id":"24","name":"tapeout_archive","repo_inputs":["scripts/release_pack.py","scripts/audit_release.py","docs/TAPEOUT_READINESS.md"],"runtime_outputs":["release_archive","release_manifest","release_checksum"]}
+  ]
+}

@@ -1,0 +1,14 @@
+[options]
+mode prove
+depth 24
+wait on
+
+[engines]
+smtbmc
+
+[script]
+read -formal -sv -D FORMAL rtl/astra_core.sv
+prep -top astra_core
+
+[files]
+rtl/astra_core.sv

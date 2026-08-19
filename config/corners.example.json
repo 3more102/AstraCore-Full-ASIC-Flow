@@ -1,0 +1,21 @@
+{
+  "note": "Replace example names/paths with characterized views from the selected PDK/library. Do not treat these as measured silicon corners.",
+  "library_sets": {
+    "slow": ["$LIB_SLOW"],
+    "typical": ["$LIB_TYP"],
+    "fast": ["$LIB_FAST"]
+  },
+  "rc_corners": {
+    "rcmax": "$SPEF_RCMAX",
+    "rctyp": "$SPEF_RCTYP",
+    "rcmin": "$SPEF_RCMIN"
+  },
+  "scenarios": [
+    {"name":"func_setup_slow_rcmax", "mode":"functional", "library_set":"slow", "rc":"rcmax", "check":"setup"},
+    {"name":"func_hold_fast_rcmin", "mode":"functional", "library_set":"fast", "rc":"rcmin", "check":"hold"},
+    {"name":"scan_shift_setup_slow_rcmax", "mode":"scan_shift", "library_set":"slow", "rc":"rcmax", "check":"setup"},
+    {"name":"scan_shift_hold_fast_rcmin", "mode":"scan_shift", "library_set":"fast", "rc":"rcmin", "check":"hold"},
+    {"name":"scan_capture_setup_slow_rcmax", "mode":"scan_capture", "library_set":"slow", "rc":"rcmax", "check":"setup"},
+    {"name":"scan_capture_hold_fast_rcmin", "mode":"scan_capture", "library_set":"fast", "rc":"rcmin", "check":"hold"}
+  ]
+}

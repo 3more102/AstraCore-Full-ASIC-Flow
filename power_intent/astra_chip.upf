@@ -1,0 +1,10 @@
+# Minimal single-domain UPF example for AstraCore.
+# This is an integration scaffold, not a claim of low-power multi-voltage implementation.
+create_power_domain PD_CORE -include_scope
+create_supply_port VDD
+create_supply_port VSS
+create_supply_net VDD
+create_supply_net VSS
+connect_supply_net VDD -ports VDD
+connect_supply_net VSS -ports VSS
+set_domain_supply_net PD_CORE -primary_power_net VDD -primary_ground_net VSS

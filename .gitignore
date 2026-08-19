@@ -1,0 +1,13 @@
+build/
+*.vcd
+*.log
+*.jou
+*.str
+*.ddc
+*.gds
+*.spef
+*.sdf
+*.def
+runs/
+openlane_run/
+__pycache__/

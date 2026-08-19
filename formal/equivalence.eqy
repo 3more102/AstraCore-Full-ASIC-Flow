@@ -1,0 +1,11 @@
+[gold]
+read_verilog -sv rtl/astra_core.sv
+prep -top astra_core
+
+[gate]
+read_verilog build/astra_core_synth.v
+prep -top astra_core
+
+[strategy simple]
+use sat
+depth 8
