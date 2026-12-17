@@ -13,6 +13,7 @@ sdc-audit:
 
 isa-test:
 	$(PYTHON) tests/test_isa_encoding.py
+	$(PYTHON) -m unittest discover -s tests -p test_assembler_cli.py
 
 asm:
 	mkdir -p $(BUILD)
