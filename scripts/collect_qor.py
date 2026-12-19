@@ -2,11 +2,17 @@
 import argparse, json, re
 from pathlib import Path
 
+NUMBER = r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(?=$|\s)'
+
+def timing_pattern(kind, metric):
+    label = rf'{kind}\b[^\n]*?\b{metric}' if kind else metric
+    return rf'(?im)^[ \t]*{label}(?:[ \t]*[:=][ \t]*|[ \t]+){NUMBER}'
+
 PATTERNS={
- 'setup_wns_ns':[r'(?i)setup[^\n]*WNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)', r'(?i)WNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)'],
- 'setup_tns_ns':[r'(?i)setup[^\n]*TNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)', r'(?i)TNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)'],
- 'hold_wns_ns':[r'(?i)hold[^\n]*WNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)'],
- 'hold_tns_ns':[r'(?i)hold[^\n]*TNS\s*[:=]?\s*(-?\d+(?:\.\d+)?)'],
+ 'setup_wns_ns':[timing_pattern('setup', 'WNS'), timing_pattern('', 'WNS')],
+ 'setup_tns_ns':[timing_pattern('setup', 'TNS'), timing_pattern('', 'TNS')],
+ 'hold_wns_ns':[timing_pattern('hold', 'WNS')],
+ 'hold_tns_ns':[timing_pattern('hold', 'TNS')],
  'drc_errors':[r'(?i)(?:DRC|design rule)[^\n]*(?:errors?|violations?)\s*[:=]?\s*(\d+)'],
  'lvs_errors':[r'(?i)LVS[^\n]*(?:errors?|mismatches?)\s*[:=]?\s*(\d+)'],
  'antenna_violations':[r'(?i)antenna[^\n]*violations?\s*[:=]?\s*(\d+)'],
@@ -30,14 +36,15 @@ def main():
     metrics={}
     sources={}
     for key,pats in PATTERNS.items():
-        for src,txt in blobs:
-            hit=None
-            for pat in pats:
+        for pat in pats:
+            for src,txt in blobs:
                 m=re.search(pat,txt)
-                if m: hit=m.group(1); break
-            if hit is not None:
-                metrics[key]=float(hit) if '.' in hit or '-' in hit else int(hit)
-                sources[key]=src
+                if m:
+                    hit=m.group(1)
+                    metrics[key]=float(hit) if any(c in hit for c in '.-eE') else int(hit)
+                    sources[key]=src
+                    break
+            if key in metrics:
                 break
     out=Path(a.output); out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps({'metrics':metrics,'sources':sources},indent=2)+'\n')
